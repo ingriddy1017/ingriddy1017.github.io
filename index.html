@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ingrid Yang — Economics, Data & Policy Portfolio</title>
+<title>Ingrid Yang — Data Science, Economics & Policy Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Encode+Sans:wght@400;500&display=swap" rel="stylesheet">
@@ -408,6 +408,14 @@
     justify-self:end;
   }
 
+  .project-links{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:10px;
+  }
+  .project-links .pill-btn{ justify-content:space-between; }
+
   .pill-btn{
     display:inline-flex;
     align-items:center;
@@ -654,6 +662,7 @@
     .about-body{ grid-template-columns:1fr; gap:24px; }
     .project-row{ grid-template-columns:1fr; gap:12px; }
     .project-link{ justify-self:start; }
+    .project-links{ flex-direction:row; flex-wrap:wrap; }
     .ghost-wide{ font-size:clamp(2.6rem, 22vw, 6rem); }
     .write-grid{ grid-template-columns:1fr; }
     .write-card.wide{ grid-template-columns:1fr; }
@@ -694,17 +703,17 @@
 
     <div class="hero-top" style="margin-top:6px; justify-content:flex-end;">
       <div class="hero-taglist mono">
+        DATA SCIENCE<br>
         ECONOMICS<br>
-        MATHEMATICS<br>
-        DATA SCIENCE
+        MATHEMATICS
       </div>
     </div>
 
     <div class="hero-mid">
       <h1 class="hero-name display">Ingrid Yang</h1>
       <div class="hero-copy">
-        <span class="eyebrow mono">Economics, Data &amp; Policy</span>
-        <p>Research, writing, and data analyses on the economics behind housing, politics, public policy, and more. </p>
+        <span class="eyebrow mono">Data Science, Economics &amp; Policy</span>
+        <p>Data pipelines, statistical models, and interactive apps built to answer questions about jobs, mobility, housing, and inequality.</p>
       </div>
     </div>
 
@@ -722,7 +731,7 @@
       <div class="about-top">
         <img class="about-portrait" src="assets/linkedingrid.jpeg" alt="Portrait of Ingrid Yang">
         <div class="about-heading">
-          <span class="solid display">Economics, Math, Data</span>
+          <span class="solid display">Data, Code, Economics</span>
           <span class="ghost display"> Curiosity, Creativity, Openness</span>
         </div>
       </div>
@@ -730,13 +739,18 @@
       <div class="about-body">
         <p>
           I'm a student at the <strong>University of Maryland</strong> studying economics, mathematics, and data science.
-          My interests range from socioeconomic issues and public policy to the finance and business in between. I'm very
-          engaged in arts and humanities as well. I'm looking for a career where I can leverage my love of economic theory, 
-          data science skills, and creativity to make positive financial and societal impacts. 
+          Lately I've been leaning into the technical side: writing Python data pipelines, testing causal questions
+          with real-world data, and building interactive apps that let anyone explore the results. What keeps me
+          motivated is where that work points. I'm most drawn to socioeconomic questions, like how AI is changing work,
+          why boys and girls from the same neighborhood end up in different places, and what drives the cost of housing.
+          I'm looking for a career where I can combine data science, economic reasoning, and creativity to make a
+          positive impact on people and policy.
         </p>
         <p>
-          I love to create and build things: county-level housing models, listening-pattern pipelines, and a handful
-          of side projects driven by <strong>music</strong> and genuine curiosity. In my free time, I enjoy listening
+          I love to create and build things, from a study of AI's effect on the labor market to a music analytics app
+          with a neon, album-art-inspired design. I'm very engaged in the arts and humanities as well, and that
+          shapes how I design and present my work. Plenty of my side projects are driven by <strong>music</strong>
+          and genuine curiosity. In my free time, I enjoy listening
           to, playing (guitar, piano, and bass), and producing music, going to concerts, and keeping active through 
           tennis and hiking. I've been a tennis coach for over 5 years and love teaching my passion to others.
         </p>
@@ -753,19 +767,82 @@
       </div>
     </div>
 
-    <div class="ghost-wide display">RESEARCH</div>
+    <div class="ghost-wide display">DATA</div>
   </section>
 
   <!-- ================= PROJECTS ================= -->
   <section class="projects" id="projects">
     <div class="projects-inner">
       <div class="projects-head">
-        <h2 class="display">Data &amp; Visualization</h2>
-        <span class="projects-count mono">4 entries</span>
+        <h2 class="display">Data Science &amp; Apps</h2>
+        <span class="projects-count mono">6 entries</span>
       </div>
 
       <div class="project-row">
         <span class="project-num display">01</span>
+        <div>
+          <h3 class="project-title display">Did ChatGPT Change Jobs or Pay? AI Exposure &amp; the Labor Market</h3>
+          <p class="project-desc">A difference-in-differences study of 736 U.S. occupations from 2019 to 2025. A simple comparison mistakes an existing trend for a ChatGPT effect, so I reweight the comparison group with inverse probability weighting and check it with pre-trend, placebo, and permutation tests. The result: no detectable change in employment, but relative wages in AI-exposed jobs fell about 2%. An interactive app re-runs every regression live under different assumptions.</p>
+          <div class="project-meta mono">
+            <span><span class="key">STACK</span>Python, pandas, statsmodels, pytest</span>
+            <span><span class="key">APP</span>Streamlit, Plotly</span>
+            <span><span class="key">SOURCE</span>BLS OEWS · Felten–Raj–Seamans AI exposure index</span>
+          </div>
+        </div>
+        <div class="project-link project-links">
+          <a class="pill-btn" href="https://ai-exposure-labor-znag6zyvcrzy6bcmodz3y7.streamlit.app/" target="_blank" rel="noopener">
+            Live app <span class="arrow">↗</span>
+          </a>
+          <a class="pill-btn" href="https://github.com/ingriddy1017/AI-exposure-labor" target="_blank" rel="noopener">
+            View on GitHub <span class="arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="project-row">
+        <span class="project-num display">02</span>
+        <div>
+          <h3 class="project-title display">Gender Gap Mobility: Where Do Boys From Low-Income Families Fall Behind?</h3>
+          <p class="project-desc">A county-level analysis of how far boys and girls from low-income families end up apart as adults, across 3,120 U.S. counties. Girls out-rank boys in 81% of counties. An empirical Bayes adjustment separates real gaps from small-county noise, and regressions test how the gap relates to the 2020 economic shock. Eight accessible, interactive dashboards cover the maps, models, and the children the data can't see.</p>
+          <div class="project-meta mono">
+            <span><span class="key">STACK</span>Python, pandas, statsmodels, pytest</span>
+            <span><span class="key">APP</span>Streamlit, Plotly · 8 dashboards</span>
+            <span><span class="key">SOURCE</span>Opportunity Atlas · Opportunity Insights Economic Tracker</span>
+          </div>
+        </div>
+        <div class="project-link project-links">
+          <a class="pill-btn" href="https://gender-gap-mobility.streamlit.app/" target="_blank" rel="noopener">
+            Live app <span class="arrow">↗</span>
+          </a>
+          <a class="pill-btn" href="https://github.com/ingriddy1017/Gender-Gap-Mobility" target="_blank" rel="noopener">
+            View on GitHub <span class="arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="project-row">
+        <span class="project-num display">03</span>
+        <div>
+          <h3 class="project-title display">Spotify Listening Analytics</h3>
+          <p class="project-desc">Applies the economics of market concentration to music taste: Herfindahl-Hirschman Index, Lorenz curves, and Shannon diversity, compared at equal sample sizes so busy months don't look more varied. A Python pipeline pulls data from the Spotify API, and a neon-styled web app analyzes anyone's Spotify data export, filling in missing genres from free music databases.</p>
+          <div class="project-meta mono">
+            <span><span class="key">STACK</span>Python, pandas, pytest</span>
+            <span><span class="key">APP</span>Streamlit, Plotly</span>
+            <span><span class="key">SOURCE</span>Spotify Web API · Wikidata · MusicBrainz</span>
+          </div>
+        </div>
+        <div class="project-link project-links">
+          <a class="pill-btn" href="https://spotify-listening-analytics-ddxutwci7bsbclapdpptuv.streamlit.app/" target="_blank" rel="noopener">
+            Live app <span class="arrow">↗</span>
+          </a>
+          <a class="pill-btn" href="https://github.com/ingriddy1017/Spotify-Listening-Analytics" target="_blank" rel="noopener">
+            View on GitHub <span class="arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="project-row">
+        <span class="project-num display">04</span>
         <div>
           <h3 class="project-title display">Regional Socioeconomic Inequality &amp; Housing Affordability</h3>
           <p class="project-desc">An end-to-end geospatial analytics pipeline merging USDA ERS and US Census Bureau county-level datasets across ~3,200 US counties to analyze relationships between education, poverty, and housing affordability.</p>
@@ -781,7 +858,7 @@
       </div>
 
       <div class="project-row">
-        <span class="project-num display">02</span>
+        <span class="project-num display">05</span>
         <div>
           <h3 class="project-title display">Single-Family Zoning &amp; the Housing Crisis: A Data Analysis</h3>
           <p class="project-desc">A companion data pipeline to my presentation on ending single-family zoning. Charts a century of rising residential segregation alongside a Minneapolis case study, comparing housing approvals and rent growth against five peer Midwestern metros after the city ended single-family-only zoning in 2019.</p>
@@ -797,7 +874,7 @@
       </div>
 
       <div class="project-row">
-        <span class="project-num display">03</span>
+        <span class="project-num display">06</span>
         <div>
           <h3 class="project-title display">Economic Crisis &amp; Far-Right Extremism: A Data Analysis</h3>
           <p class="project-desc">A companion data pipeline to my research review on economic crises and far-right political support. Combines cited findings from Funke, Schularick &amp; Trebesch and Brückner &amp; Grüner with a century-long GDP growth vs. far-right vote share time series to visualize the relationship.</p>
@@ -808,22 +885,6 @@
           </div>
         </div>
         <a class="pill-btn project-link" href="https://github.com/ingriddy1017/economic-crisis-far-right-analysis" target="_blank" rel="noopener">
-          View on GitHub <span class="arrow">→</span>
-        </a>
-      </div>
-
-      <div class="project-row">
-        <span class="project-num display">04</span>
-        <div>
-          <h3 class="project-title display">Spotify Listening Analytics Pipeline</h3>
-          <p class="project-desc">A personal data analytics pipeline authenticating via OAuth 2.0 to extract Spotify library metadata, computing Herfindahl-Hirschman Index (HHI) and Shannon diversity indices to track listening trends over time.</p>
-          <div class="project-meta mono">
-            <span><span class="key">STACK</span>Python, Pandas, pytest</span>
-            <span><span class="key">VIZ</span>Matplotlib, Seaborn</span>
-            <span><span class="key">SOURCE</span>Spotify Web API · Last.fm API</span>
-          </div>
-        </div>
-        <a class="pill-btn project-link" href="https://github.com/ingriddy1017/spotify-listening-analytics" target="_blank" rel="noopener">
           View on GitHub <span class="arrow">→</span>
         </a>
       </div>
