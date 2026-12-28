@@ -1,6 +1,6 @@
 /* Ingrid Yang, portfolio.
    Dark chapters (hero, work, footer) float on a soft interactive gradient field (js/flow.js);
-   paper chapters (about, writing) give the eyes a pale, grainy break, after risograph-style posters.
+   dusk chapters (about, writing) are calmer: deep navy with soft, washed-out glows and cream type, for long reading.
    Type: Syne for the name, Michroma for wide sci-fi titles, Bodoni Moda for editorial accents,
    Archivo (variable width) for reading text and condensed labels, Silkscreen for tiny pixel tags. */
 
@@ -17,19 +17,19 @@
   --peach: #f2caa0;
   --iris: linear-gradient(100deg, #dfe9f7 0%, #b9c8f2 22%, #cdb6f0 42%, #f1bfd0 62%, #f6d6b4 80%, #e3ecf6 100%);
 
-  /* paper chapters */
-  --paper: #eeebe5;
-  --paper-card: #f7f5f1;
-  --p-ink: #17161c;
-  --p-muted: #4b4856;
-  --p-line: rgba(23, 22, 28, 0.16);
-  --cobalt: #1d5aa6;
-  --orange: #f08a24;
-  --gold: #c39a2c;
-  --gold-text: #7a5a0e;
+  /* dusk chapters: muted, washed-out light on deep navy */
+  --paper: #0c1120;
+  --paper-card: #121929;
+  --p-ink: #e8e2d6;
+  --p-muted: #bab6c6;
+  --p-line: rgba(232, 226, 214, 0.15);
+  --cobalt: #a9c4e8;
+  --orange: #e2a27e;
+  --gold: rgba(214, 190, 140, .55);
+  --gold-text: #d4bd8e;
 
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --grain-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .35 0 0 0 0 .65 0 0 0 1.25 -.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .88 0 0 0 0 1 0 0 0 .5 -.28'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   --name: "Syne", "Segoe UI", sans-serif;
   --wide: "Michroma", "Segoe UI", sans-serif;
@@ -143,13 +143,10 @@ img { display: block; max-width: 100%; }
 .btn:hover::before { opacity: 1; }
 .btn.solid { background: var(--ink); color: #0d0c12; border-color: var(--ink); }
 .btn.sm { --h: 40px; padding: 0 16px; font-size: .8rem; }
-.paper .btn { color: var(--p-ink); border-color: rgba(23, 22, 28, .55); background: transparent; }
-.paper .btn::before { background: linear-gradient(100deg, #cfe0f4, #f6d2ae); }
-.paper .btn:hover { color: var(--p-ink); border-color: var(--p-ink); }
 
 /* ── ticker: wide sci-fi type, outlined and filled ───────────────────────── */
 .ticker { position: relative; overflow: hidden; white-space: nowrap; background: var(--paper); color: var(--p-ink);
-  border-bottom: 1px dashed rgba(29, 90, 166, .55); }
+  border-block: 1px dashed rgba(169, 196, 232, .3); }
 .ticker .track { display: inline-flex; gap: 52px; padding: 18px 0; animation: ticker 46s linear infinite;
   font-family: var(--wide); font-size: clamp(1rem, 2.1vw, 1.5rem); text-transform: uppercase; letter-spacing: .04em; }
 .ticker .track span:nth-child(odd) { color: transparent; -webkit-text-stroke: 1px var(--p-ink); }
@@ -174,25 +171,25 @@ img { display: block; max-width: 100%; }
   -webkit-text-stroke: 1px rgba(243, 239, 230, .4); pointer-events: none; user-select: none; }
 @media (max-width: 1360px) { .vert { display: none; } }
 
-/* ── paper chapters ───────────────────────────────────────────────────────── */
+/* ── dusk chapters ───────────────────────────────────────────────────────── */
 .paper { isolation: isolate; color: var(--p-ink); padding-bottom: 120px; --px: 50%; --py: 40%; }
 .paper::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -2; pointer-events: none;
   background:
-    var(--grain-blue),
-    radial-gradient(38% 46% at 8% 22%, rgba(29, 90, 166, .14), transparent 70%),
-    radial-gradient(30% 36% at 96% 72%, rgba(29, 90, 166, .12), transparent 70%),
-    radial-gradient(18% 20% at 92% 12%, rgba(240, 138, 36, .14), transparent 70%),
-    var(--paper);
+    var(--grain-soft),
+    radial-gradient(40% 50% at 6% 18%, rgba(110, 150, 210, .16), transparent 70%),
+    radial-gradient(34% 40% at 98% 62%, rgba(150, 128, 205, .13), transparent 70%),
+    radial-gradient(70% 16% at 50% 100%, rgba(226, 162, 126, .14), rgba(150, 128, 205, .08) 55%, transparent 80%),
+    linear-gradient(180deg, #0b0f1d, #0e1324 60%, #0c1120);
   background-size: 260px 260px, auto, auto, auto, auto; }
 .paper::after { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; pointer-events: none; opacity: 0;
-  background: radial-gradient(300px circle at var(--px) var(--py), rgba(240, 138, 36, .30), rgba(29, 90, 166, .16) 45%, transparent 72%);
-  mix-blend-mode: multiply; transition: opacity .6s ease; }
+  background: radial-gradient(320px circle at var(--px) var(--py), rgba(226, 162, 126, .13), rgba(120, 150, 210, .08) 45%, transparent 72%);
+  mix-blend-mode: screen; transition: opacity .6s ease; }
 .paper.warm::after { opacity: 1; }
 .paper .sec-label { color: var(--cobalt); }
 .paper .sec-title { color: var(--p-ink); text-shadow: none; }
 .paper .sec-title em { color: var(--cobalt); }
 .paper .count { color: var(--p-ink); }
-.paper .vert { -webkit-text-stroke-color: rgba(29, 90, 166, .45); }
+.paper .vert { -webkit-text-stroke-color: rgba(169, 196, 232, .3); }
 
 /* gold annotation boxes and lowercase specimen labels */
 .note { display: block; font-family: var(--body); font-weight: 400; font-size: .9rem; text-transform: lowercase;
@@ -208,7 +205,7 @@ img { display: block; max-width: 100%; }
 .portrait canvas { transition: opacity .6s ease, filter .6s ease; }
 .portrait:hover canvas, .portrait:focus-within canvas, .portrait.plain canvas { opacity: 0; filter: blur(6px); }
 .portrait .tag { position: absolute; left: 10px; bottom: 10px; z-index: 2; font-family: var(--pixel); font-size: .66rem;
-  letter-spacing: .06em; text-transform: uppercase; color: var(--p-ink); background: rgba(247, 245, 241, .9); padding: 3px 7px; }
+  letter-spacing: .06em; text-transform: uppercase; color: var(--p-ink); background: rgba(12, 17, 32, .88); padding: 3px 7px; }
 .specimen .note { margin-top: 16px; }
 .specimen .lead-line { display: block; width: 1px; height: 56px; background: var(--gold); margin: 6px 0 0 40px; }
 .about h2 { font-family: var(--wide); font-weight: 400; font-size: clamp(1.6rem, 3.4vw, 2.7rem); line-height: 1.12;
@@ -261,7 +258,7 @@ img { display: block; max-width: 100%; }
 .meta span b::after { content: "\00a0]"; opacity: .6; }
 .card .links { display: flex; gap: 10px; margin-top: auto; padding-top: 8px; flex-wrap: wrap; }
 
-/* ── writing (paper) ──────────────────────────────────────────────────────── */
+/* ── writing (dusk) ──────────────────────────────────────────────────────── */
 .lead { max-width: 60ch; font-family: var(--serif); font-variation-settings: var(--serif-opsz); font-size: clamp(1.25rem, 2.1vw, 1.6rem); line-height: 1.4; color: var(--p-ink);
   margin-bottom: 40px; }
 .group-intro { display: grid; grid-template-columns: 220px 1fr; gap: 12px 40px; padding: 22px 0; margin-bottom: 40px;
@@ -272,12 +269,12 @@ img { display: block; max-width: 100%; }
 .write { display: flex; flex-direction: column; }
 .write .thumb { position: relative; aspect-ratio: 16 / 10; background: var(--paper-card); }
 .write .thumb .clip { position: absolute; inset: 0; overflow: hidden; }
-.write .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(.15);
+.write .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(.35) sepia(.1) brightness(.68) contrast(.92);
   transition: transform .8s cubic-bezier(.2, .7, .2, 1), filter .6s; }
 .write .thumb .clip::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .5s;
-  background: radial-gradient(circle, rgba(29, 90, 166, .35) 1px, transparent 1.6px) 0 0 / 5px 5px,
-              linear-gradient(140deg, rgba(29, 90, 166, .28), rgba(240, 138, 36, .22)); mix-blend-mode: multiply; }
-.write:hover .thumb img { transform: scale(1.04); filter: none; }
+  background: radial-gradient(circle, rgba(12, 17, 32, .35) 1px, transparent 1.6px) 0 0 / 5px 5px,
+              linear-gradient(140deg, rgba(110, 150, 210, .22), rgba(226, 162, 126, .16)); mix-blend-mode: multiply; }
+.write:hover .thumb img { transform: scale(1.04); filter: brightness(.88); }
 .write:hover .thumb .clip::after { opacity: 1; }
 .write .thumb::after { content: ""; position: absolute; inset: -8px; border: 1px solid var(--gold); pointer-events: none;
   transition: inset .4s cubic-bezier(.2, .7, .2, 1); }

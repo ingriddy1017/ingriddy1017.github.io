@@ -89,21 +89,21 @@
     o.drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, cols, rows);
     let px;
     try { px = o.getImageData(0, 0, cols, rows).data; } catch (e) { box.classList.add("plain"); return; }
-    const ramp = " .:-=+*#%@";                                         // denser glyph = darker pixel
+    const ramp = " .:-=+*#%@";                                         // denser glyph = brighter pixel
     const render = (jitter) => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = "#f7f5f1"; ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = "#121929"; ctx.fillRect(0, 0, size, size);
       ctx.font = `600 ${cell * 1.08}px "Archivo", Arial, sans-serif`;
       ctx.textBaseline = "top";
       for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
         const i = (y * cols + x) * 4, r = px[i], g = px[i + 1], b = px[i + 2];
         const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-        let k = Math.min(ramp.length - 1, Math.floor((1 - lum) * 1.15 * ramp.length));
+        let k = Math.min(ramp.length - 1, Math.floor(lum * 1.1 * ramp.length));
         if (jitter && Math.random() < 0.025) k = Math.min(ramp.length - 1, k + 1 + ((Math.random() * 2) | 0));
         if (k <= 0) continue;
-        // duotone like a risograph heat map: cobalt for shadows, orange where the photo runs warm
-        const warm = Math.max(0, Math.min(1, ((r - b) / 255) * 2.2 + (lum - 0.45)));
-        const cr = 29 + (240 - 29) * warm, cg = 90 + (138 - 90) * warm, cb = 166 + (36 - 166) * warm;
+        // washed-out duotone: ice blue in cool areas, soft peach where the photo runs warm
+        const warm = Math.max(0, Math.min(1, ((r - b) / 255) * 2.4));
+        const cr = 150 + (232 - 150) * warm, cg = 184 + (176 - 184) * warm, cb = 228 + (146 - 228) * warm;
         ctx.fillStyle = `rgb(${cr | 0},${cg | 0},${cb | 0})`;
         ctx.fillText(ramp[k], x * cell, y * cell);
       }
