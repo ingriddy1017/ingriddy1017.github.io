@@ -89,19 +89,22 @@
     o.drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, cols, rows);
     let px;
     try { px = o.getImageData(0, 0, cols, rows).data; } catch (e) { box.classList.add("plain"); return; }
-    const ramp = " .:-=+*#%@01";
+    const ramp = " .:-=+*#%@";                                         // denser glyph = darker pixel
     const render = (jitter) => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = "#07070b"; ctx.fillRect(0, 0, size, size);
-      ctx.font = `600 ${cell * 1.05}px "JetBrains Mono", monospace`;
+      ctx.fillStyle = "#f7f5f1"; ctx.fillRect(0, 0, size, size);
+      ctx.font = `600 ${cell * 1.08}px "Archivo", Arial, sans-serif`;
       ctx.textBaseline = "top";
       for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
         const i = (y * cols + x) * 4, r = px[i], g = px[i + 1], b = px[i + 2];
         const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-        let k = Math.min(ramp.length - 1, Math.floor(lum * ramp.length));
-        if (jitter && Math.random() < 0.025) k = (k + 1 + ((Math.random() * 3) | 0)) % ramp.length;
-        const boost = 1.35;                                             // a little more colour than the photo
-        ctx.fillStyle = `rgb(${Math.min(255, r * boost)},${Math.min(255, g * boost * 0.92)},${Math.min(255, b * boost * 1.15)})`;
+        let k = Math.min(ramp.length - 1, Math.floor((1 - lum) * 1.15 * ramp.length));
+        if (jitter && Math.random() < 0.025) k = Math.min(ramp.length - 1, k + 1 + ((Math.random() * 2) | 0));
+        if (k <= 0) continue;
+        // duotone like a risograph heat map: cobalt for shadows, orange where the photo runs warm
+        const warm = Math.max(0, Math.min(1, ((r - b) / 255) * 2.2 + (lum - 0.45)));
+        const cr = 29 + (240 - 29) * warm, cg = 90 + (138 - 90) * warm, cb = 166 + (36 - 166) * warm;
+        ctx.fillStyle = `rgb(${cr | 0},${cg | 0},${cb | 0})`;
         ctx.fillText(ramp[k], x * cell, y * cell);
       }
     };
@@ -128,6 +131,22 @@
     let rt = 0;
     window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawPortrait, 200); });
   }
+
+  // ── paper chapters: a warm heat-map glow follows the pointer ──
+  if (!still()) document.querySelectorAll("[data-warm]").forEach((sec) => {
+    let raf = 0, ex = 0, ey = 0;
+    sec.addEventListener("pointermove", (e) => {
+      ex = e.clientX; ey = e.clientY;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        const r = sec.getBoundingClientRect();
+        sec.style.setProperty("--px", `${ex}px`);              // the glow layer spans the full viewport width
+        sec.style.setProperty("--py", `${ey - r.top}px`);
+        sec.classList.add("warm"); raf = 0;
+      });
+    }, { passive: true });
+    sec.addEventListener("pointerleave", () => sec.classList.remove("warm"));
+  });
 
   // ── footer year ──
   document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });

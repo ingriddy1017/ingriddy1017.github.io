@@ -73,15 +73,15 @@
       for (int i = 0; i < 3; i++) { s += a * snoise(p); p = p * 1.87 + vec2(1.7, 9.2); a *= 0.42; }
       return s;
     }
-    vec3 palette(float t) {                      // navy, electric blue, violet, magenta, ember, orange, yellow
+    vec3 palette(float t) {                      // ink, indigo, dusty cobalt, lavender, mauve, coral, peach, pale ice
       t = clamp(t, 0.0, 1.0);
-      vec3 c = mix(vec3(0.02, 0.02, 0.05), vec3(0.05, 0.10, 0.42), smoothstep(0.00, 0.22, t));
-      c = mix(c, vec3(0.17, 0.29, 1.00), smoothstep(0.20, 0.38, t));
-      c = mix(c, vec3(0.48, 0.17, 1.00), smoothstep(0.36, 0.50, t));
-      c = mix(c, vec3(1.00, 0.18, 0.53), smoothstep(0.48, 0.62, t));
-      c = mix(c, vec3(1.00, 0.23, 0.18), smoothstep(0.60, 0.72, t));
-      c = mix(c, vec3(1.00, 0.61, 0.12), smoothstep(0.70, 0.84, t));
-      c = mix(c, vec3(1.00, 0.86, 0.30), smoothstep(0.82, 0.96, t));
+      vec3 c = mix(vec3(0.03, 0.03, 0.05), vec3(0.11, 0.13, 0.25), smoothstep(0.00, 0.20, t));
+      c = mix(c, vec3(0.24, 0.35, 0.62), smoothstep(0.18, 0.34, t));
+      c = mix(c, vec3(0.56, 0.53, 0.81), smoothstep(0.32, 0.48, t));
+      c = mix(c, vec3(0.69, 0.40, 0.60), smoothstep(0.46, 0.60, t));
+      c = mix(c, vec3(0.87, 0.54, 0.50), smoothstep(0.58, 0.72, t));
+      c = mix(c, vec3(0.94, 0.72, 0.57), smoothstep(0.70, 0.84, t));
+      c = mix(c, vec3(0.91, 0.90, 0.95), smoothstep(0.82, 0.98, t));
       return c;
     }
     void main() {
@@ -98,7 +98,7 @@
       float k = 0.34 + 0.75 * n + 0.18 * length(q) + heat * 0.38 + uScroll * 0.10;
       vec3 col = palette(k);
       col *= 0.45 + 0.55 * smoothstep(-0.5, 0.6, r.x + n);   // deep shadows between the flows
-      col += palette(k + 0.25) * heat * 0.35;                 // stirred areas glow
+      col += palette(k + 0.3) * heat * 0.22;                 // stirred areas glow
       float vig = smoothstep(1.25, 0.25, length((vUv - 0.5) * vec2(1.1, 1.3)));
       col *= mix(0.45, 0.92, vig);
       gl_FragColor = vec4(col, 1.0);

@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ingrid Yang — Data Science, Economics &amp; Policy Portfolio</title>
 <meta name="description" content="Ingrid Yang: data science, economics and policy. Data pipelines, statistical models and interactive apps.">
-<meta name="theme-color" content="#07070b">
+<meta name="theme-color" content="#08080d">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Michroma&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Archivo:wdth,wght@62..125,300..800&family=Silkscreen&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <script>document.documentElement.classList.replace("no-js", "js");</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="iris" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3ecf6"/><stop offset=".35" stop-color="#b9c8f2"/><stop offset=".6" stop-color="#cdb6f0"/><stop offset=".8" stop-color="#f1bfd0"/><stop offset="1" stop-color="#f6d6b4"/></linearGradient><path id="star" d="M50 0 C54 34 66 46 100 50 C66 54 54 66 50 100 C46 66 34 54 0 50 C34 46 46 34 50 0Z"/></defs></svg>
 <div class="field-fallback" aria-hidden="true"></div>
 <canvas id="flow" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
@@ -39,10 +40,11 @@
       <div class="hud tr">Signal field: live<br><span class="readout" data-readout>X 0.500  Y 0.500</span></div>
       <div class="hud br"><span>Scroll</span><span class="barcode"></span></div>
     </div>
+    <svg class="spark a" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#star"/></svg><svg class="spark b" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#star"/></svg>
     <h1 class="name" id="hero-name"><span class="sr-only">Ingrid Yang</span><span aria-hidden="true"><span data-scramble>Ingrid</span><span data-scramble>Yang</span></span></h1>
     <div class="hero-copy">
       <div class="hero-card glass">
-        <span class="eyebrow">Data Science, Economics &amp; Policy</span>
+        <span class="eyebrow label">Data Science, Economics &amp; Policy</span>
         <p class="lede">Data pipelines, statistical models, and interactive apps built to answer questions about jobs, mobility, housing, and inequality.</p>
         <p class="hint">Move your cursor, or drag a finger, to stir the colour.</p>
       </div>
@@ -55,14 +57,16 @@
 
   <div class="ticker" aria-hidden="true"><div class="track"><span>Data science</span><span>Economics</span><span>Mathematics</span><span>Causal inference</span><span>Interactive apps</span><span>Policy</span><span>Music</span><span>Design</span><span>Data science</span><span>Economics</span><span>Mathematics</span><span>Causal inference</span><span>Interactive apps</span><span>Policy</span><span>Music</span><span>Design</span></div></div>
 
-  <section class="section" id="about" aria-labelledby="about-title">
+  <section class="section paper" id="about" data-warm aria-labelledby="about-title">
     <div class="sec-label">01 / About</div>
-    <div class="about glass reveal">
-      <div class="portrait" tabindex="0" aria-label="Portrait of Ingrid Yang. Hover or focus to see the photo.">
+    <div class="about reveal">
+      <div class="specimen">
+      <div class="portrait boxed" tabindex="0" aria-label="Portrait of Ingrid Yang. Hover or focus to see the photo.">
         <img src="assets/linkedingrid.jpeg" alt="Portrait of Ingrid Yang">
         <canvas aria-hidden="true"></canvas>
-        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
         <span class="tag" aria-hidden="true">Hover to resolve</span>
+      </div>
+      <span class="lead-line" aria-hidden="true"></span><span class="note" aria-hidden="true">subject 001 · ingrid yang</span>
       </div>
       <div class="copy">
         <h2 id="about-title">Data, Code, Economics<span class="ghost">Curiosity, Creativity, Openness</span></h2>
@@ -73,13 +77,14 @@
   </section>
 
   <section class="section" id="work" aria-labelledby="work-title">
+    <span class="vert" aria-hidden="true">Projects</span>
     <div class="sec-head">
-      <div><div class="sec-label">02 / Work</div><h2 class="sec-title" id="work-title">Data Science &amp; Apps</h2></div>
+      <div><div class="sec-label">02 / Work</div><h2 class="sec-title" id="work-title">Data Science <em>&amp; Apps</em></h2></div>
       <span class="count">06 projects</span>
     </div>
     <div class="cards">
         <article class="card glass reveal">
-          <div class="swatch" style="--a:#2b4bff;--b:#ff2e88;--c:#ffd23f" aria-hidden="true">
+          <div class="swatch" style="--base:#e9edf2;--idx:#17161c;--a:#2f6fb5;--b:#f08a24;--c:#f6e7c8" aria-hidden="true">
             <i></i><i></i><i></i><div class="frame"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span></div>
             <span class="idx">01</span><span class="stat">736 occupations · 2019–2025</span>
           </div>
@@ -91,7 +96,7 @@
           </div>
         </article>
         <article class="card glass reveal">
-          <div class="swatch" style="--a:#7b2cff;--b:#ff3b2f;--c:#29e0ff" aria-hidden="true">
+          <div class="swatch" style="--base:#1d3b3a;--a:#9fe0b8;--b:#e8547a;--c:#cfe9d9" aria-hidden="true">
             <i></i><i></i><i></i><div class="frame"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span></div>
             <span class="idx">02</span><span class="stat">3,120 counties · 8 dashboards</span>
           </div>
@@ -103,7 +108,7 @@
           </div>
         </article>
         <article class="card glass reveal">
-          <div class="swatch" style="--a:#ff2e88;--b:#7b2cff;--c:#29e0ff" aria-hidden="true">
+          <div class="swatch" style="--base:#2a1730;--a:#a4447e;--b:#c9d8f0;--c:#f2b8a0" aria-hidden="true">
             <i></i><i></i><i></i><div class="frame"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span></div>
             <span class="idx">03</span><span class="stat">HHI · Lorenz · Shannon</span>
           </div>
@@ -115,7 +120,7 @@
           </div>
         </article>
         <article class="card glass reveal">
-          <div class="swatch" style="--a:#ff9b1f;--b:#2b4bff;--c:#ff2e88" aria-hidden="true">
+          <div class="swatch" style="--base:#e7dff6;--idx:#17161c;--a:#8f7be0;--b:#f5b183;--c:#5b3fc4" aria-hidden="true">
             <i></i><i></i><i></i><div class="frame"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span></div>
             <span class="idx">04</span><span class="stat">~3,200 counties</span>
           </div>
@@ -127,7 +132,7 @@
           </div>
         </article>
         <article class="card glass reveal">
-          <div class="swatch" style="--a:#29e0ff;--b:#ff3b2f;--c:#7b2cff" aria-hidden="true">
+          <div class="swatch" style="--base:#eef0e4;--idx:#17161c;--a:#b8c99a;--b:#f2dc8c;--c:#5f7fa8" aria-hidden="true">
             <i></i><i></i><i></i><div class="frame"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span></div>
             <span class="idx">05</span><span class="stat">Minneapolis · 2019</span>
           </div>
@@ -139,7 +144,7 @@
           </div>
         </article>
         <article class="card glass reveal">
-          <div class="swatch" style="--a:#ff3b2f;--b:#ffd23f;--c:#2b4bff" aria-hidden="true">
+          <div class="swatch" style="--base:#201a2c;--a:#d98b8b;--b:#e9e4f5;--c:#6a5fb8" aria-hidden="true">
             <i></i><i></i><i></i><div class="frame"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span></div>
             <span class="idx">06</span><span class="stat">A century of GDP vs. vote share</span>
           </div>
@@ -153,19 +158,20 @@
     </div>
   </section>
 
-  <section class="section" id="writing" aria-labelledby="writing-title">
+  <section class="section paper" id="writing" aria-labelledby="writing-title" data-warm>
+    <span class="vert" aria-hidden="true">Writing</span>
     <div class="sec-head">
-      <div><div class="sec-label">03 / Writing</div><h2 class="sec-title" id="writing-title">Writing &amp; Research</h2></div>
+      <div><div class="sec-label">03 / Writing</div><h2 class="sec-title" id="writing-title">Writing <em>&amp; Research</em></h2></div>
       <span class="count">05 entries</span>
     </div>
-    <p class="lead glass reveal">I'm passionate about policy and its intersection with economics and politics, and think being able to adapt content for different audiences is a very important form of communication.</p>
-    <div class="group-intro glass reveal">
+    <p class="lead reveal">I'm passionate about policy and its intersection with economics and politics, and think being able to adapt content for different audiences is a very important form of communication.</p>
+    <div class="group-intro reveal">
       <span class="tag-line">Multimodal Rhetoric Assignment · Two Audiences</span>
       <p>I produced two infographics for my professional writing course as part of a multimodal rhetoric assignment, in which I selected two distinct audiences based on a topic of my choosing. The topic I researched was the relationship between economic insecurity and the rise of far-right extremism, a subject I find interesting and very relevant to our current sociopolitical climate. These infographics provide meaningful insights into significant economic and political trends in the U.S. and globally, highlighting my ability to convey complex information, synthesized from peer-reviewed research articles, to various professional audiences in a visually engaging and accessible format. The Congressional infographic emphasizes the urgency of the issue alongside its ethical concerns, while the version for the FED has a more analytical, data-driven theme; each choice reflects the different institutions' objectives and culture.</p>
     </div>
     <div class="writes">
-        <article class="write glass reveal">
-          <div class="thumb"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span><img src="assets/congress-infographic.png" alt="Democracy Under Siege infographic thumbnail" loading="lazy"></div>
+        <article class="write reveal">
+          <div class="thumb"><div class="clip"><img src="assets/congress-infographic.png" alt="Democracy Under Siege infographic thumbnail" loading="lazy"></div></div><span class="note" aria-hidden="true">infographic 001</span>
           <div class="body">
             <span class="num" aria-hidden="true">01</span>
             <span class="tag-line">Infographic · Congressional Brief</span>
@@ -175,8 +181,8 @@
             <div class="links"><a class="btn sm" href="assets/congress-infographic.png" target="_blank" rel="noopener">View infographic<span class="sr-only">: Democracy Under Siege: Economic Insecurity &amp; the Far-Right Ballot (opens in a new tab)</span></a></div>
           </div>
         </article>
-        <article class="write glass reveal">
-          <div class="thumb"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span><img src="assets/fed-infographic.png" alt="Monetary Policy in a Polarized Country infographic thumbnail" loading="lazy"></div>
+        <article class="write reveal">
+          <div class="thumb"><div class="clip"><img src="assets/fed-infographic.png" alt="Monetary Policy in a Polarized Country infographic thumbnail" loading="lazy"></div></div><span class="note" aria-hidden="true">infographic 002</span>
           <div class="body">
             <span class="num" aria-hidden="true">02</span>
             <span class="tag-line">Infographic · Fed Analyst Brief</span>
@@ -186,8 +192,8 @@
             <div class="links"><a class="btn sm" href="assets/fed-infographic.png" target="_blank" rel="noopener">View infographic<span class="sr-only">: Monetary Policy in a Polarized Country: Financial Distress &amp; Far-Right Extremism (opens in a new tab)</span></a></div>
           </div>
         </article>
-        <article class="write glass reveal">
-          <div class="thumb"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span><img src="assets/economic-crisis-thumb.png" alt="Economic Crisis and the Rise of Far-Right Extremism paper thumbnail" loading="lazy"></div>
+        <article class="write reveal">
+          <div class="thumb"><div class="clip"><img src="assets/economic-crisis-thumb.png" alt="Economic Crisis and the Rise of Far-Right Extremism paper thumbnail" loading="lazy"></div></div><span class="note" aria-hidden="true">paper 001</span>
           <div class="body">
             <span class="num" aria-hidden="true">03</span>
             <span class="tag-line">Research Paper · ENGL394</span>
@@ -197,8 +203,8 @@
             <div class="links"><a class="btn sm" href="assets/economic-crisis-paper.pdf" target="_blank" rel="noopener">View PDF<span class="sr-only">: From the Great Depression to the Great Recession: Economic Crisis and the Rise of Far-Right Extremism (opens in a new tab)</span></a></div>
           </div>
         </article>
-        <article class="write glass reveal">
-          <div class="thumb"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span><img src="assets/housing-crisis-thumb.png" alt="The U.S. Housing Crisis presentation thumbnail" loading="lazy"></div>
+        <article class="write reveal">
+          <div class="thumb"><div class="clip"><img src="assets/housing-crisis-thumb.png" alt="The U.S. Housing Crisis presentation thumbnail" loading="lazy"></div></div><span class="note" aria-hidden="true">presentation 001</span>
           <div class="body">
             <span class="num" aria-hidden="true">04</span>
             <span class="tag-line">Presentation · Call to Action</span>
@@ -208,8 +214,8 @@
             <div class="links"><a class="btn sm" href="assets/housing-crisis-presentation.pdf" target="_blank" rel="noopener">View PDF<span class="sr-only">: The U.S. Housing Crisis: Ending Single-Family Zoning (opens in a new tab)</span></a></div>
           </div>
         </article>
-        <article class="write glass reveal wide">
-          <div class="thumb"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span><img src="assets/religion-thumb.png" alt="What Is Religion essay thumbnail" loading="lazy"></div>
+        <article class="write reveal wide">
+          <div class="thumb"><div class="clip"><img src="assets/religion-thumb.png" alt="What Is Religion essay thumbnail" loading="lazy"></div></div><span class="note" aria-hidden="true">essay 001</span>
           <div class="body">
             <span class="num" aria-hidden="true">05</span>
             <span class="tag-line">Essay · RELS271</span>
@@ -225,7 +231,8 @@
 
 <footer class="footer">
   <div class="glass reveal">
-    <p class="big">Let's build<br><span>something.</span></p>
+    <svg class="spark a" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#star"/></svg><svg class="spark b" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#star"/></svg>
+    <p class="big">Let's build <span>something.</span></p>
     <div class="cta">
       <a class="btn solid" href="mailto:ingridyang123@gmail.com">Email me</a>
       <a class="btn" href="https://www.linkedin.com/in/ingrid-yang-267b9222b/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
