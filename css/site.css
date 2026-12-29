@@ -111,7 +111,7 @@ img { display: block; max-width: 100%; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(to top, rgba(8, 8, 13, .88) 0%, rgba(8, 8, 13, .42) 38%, rgba(8, 8, 13, .05) 70%, rgba(8, 8, 13, .35) 100%); }
 .hero .frame { position: absolute; inset: 96px max(32px, calc((100% - var(--wrap)) / 2 - 24px)) 32px; pointer-events: none; }
-.hero .hud.tl { top: 22px; left: 30px; }
+.hero .hud.bl { bottom: 22px; left: 30px; }      /* mirrors .hud.tr diagonally: same 22px / 30px insets */
 .hero .hud.tr { top: 22px; right: 30px; text-align: right; }
 .hero .hud.br { bottom: 26px; right: 30px; display: flex; align-items: flex-end; gap: 16px; }
 .hero .readout { color: var(--ice); }
@@ -132,7 +132,7 @@ img { display: block; max-width: 100%; }
 .hero-card .hint { font-family: var(--serif); font-variation-settings: var(--serif-opsz); font-style: italic; font-size: .98rem; color: var(--muted); margin-top: 12px; }
 .cta { display: flex; gap: 10px; flex-wrap: wrap; }
 
-/* buttons: plain text, no icons */
+/* buttons: plain text (the footer GitHub link is the one icon button) */
 .btn { --h: 48px; display: inline-flex; align-items: center; justify-content: center; min-height: var(--h); padding: 0 22px;
   border-radius: 999px; font-family: var(--body); font-stretch: 85%; font-weight: 600; font-size: .9rem; letter-spacing: .08em;
   text-transform: uppercase; text-decoration: none; position: relative; isolation: isolate;
@@ -143,6 +143,8 @@ img { display: block; max-width: 100%; }
 .btn:hover::before { opacity: 1; }
 .btn.solid { background: var(--ink); color: #0d0c12; border-color: var(--ink); }
 .btn.sm { --h: 40px; padding: 0 16px; font-size: .8rem; }
+.btn.icon { width: var(--h); padding: 0; }
+.btn.icon .gh-icon { width: 22px; height: 22px; fill: currentColor; }
 
 /* ── ticker: wide sci-fi type, outlined and filled ───────────────────────── */
 .ticker { position: relative; overflow: hidden; white-space: nowrap; background: var(--paper); color: var(--p-ink);
@@ -334,10 +336,10 @@ img { display: block; max-width: 100%; }
   .nav .mark { display: none; }
   .nav ul { width: 100%; justify-content: space-between; }
   .nav a.link { padding: 8px 10px; font-size: .78rem; }
-  .hero { padding: 110px 18px 40px; }
+  .hero { padding: 110px 18px 104px; }            /* room for the bottom-left HUD below the buttons */
   .hero .frame { inset: 84px 14px 18px; }
-  .hero .hud.tr, .hero .hud.br .barcode { display: none; }
-  .hero .hud.tl { left: 18px; }
+  .hero .hud.tr, .hero .hud.br { display: none; }
+  .hero .hud.bl { left: 18px; }
   .hero .spark.a { top: 34%; right: 8%; width: 44px; }
   .hero .spark.b { top: 29%; right: 22%; }
   .name { font-size: clamp(3rem, 15vw, 6rem); }
@@ -357,5 +359,6 @@ img { display: block; max-width: 100%; }
 @media (forced-colors: active) {
   #flow, .grain, .field-fallback, .swatch i, .barcode, .spark, .paper::before, .paper::after { display: none; }
   .glass, .btn { border: 1px solid CanvasText; }
+  .btn.icon .gh-icon { fill: ButtonText; }
   .footer .big span { color: CanvasText; background: none; }
 }
