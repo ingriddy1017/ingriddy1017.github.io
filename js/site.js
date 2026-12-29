@@ -148,6 +148,39 @@
     sec.addEventListener("pointerleave", () => sec.classList.remove("warm"));
   });
 
+  // ── connect photo: tiles drift with the pointer; the tile under it (or a tapped tile) shows the original colours ──
+  const mosaic = document.querySelector(".mosaic");
+  if (mosaic) {
+    const tiles = [...mosaic.querySelectorAll(".tile")];
+    const MAX = 7;                                              // px of drift at most, so the picture stays intact
+    let raf = 0, mx = 0, my = 0;
+    const settle = () => tiles.forEach((t) => { t.style.removeProperty("--dx"); t.style.removeProperty("--dy"); t.classList.remove("lit"); });
+    const update = () => {
+      raf = 0;
+      const r = mosaic.getBoundingClientRect();
+      const px = (mx - r.left) / r.width, py = (my - r.top) / r.height;          // 0..1 across the photo
+      tiles.forEach((t, i) => {
+        const c = i % 3, rw = Math.floor(i / 3);
+        const dx = c - px * 3 + 0.5, dy = rw - py * 3 + 0.5;                      // tile centre minus pointer, in tiles
+        const d = Math.hypot(dx, dy) || 1;
+        const push = motion.matches ? 0 : MAX * Math.min(1, 1.2 / d) * 0.8;      // nearby tiles part a little more
+        t.style.setProperty("--dx", `${(dx / d) * push}px`);
+        t.style.setProperty("--dy", `${(dy / d) * push}px`);
+        t.classList.toggle("lit", Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5);
+      });
+    };
+    mosaic.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      mx = e.clientX; my = e.clientY;
+      if (!raf) raf = requestAnimationFrame(update);
+    }, { passive: true });
+    mosaic.addEventListener("pointerleave", settle);
+    mosaic.addEventListener("click", (e) => {                   // touch: tap a tile to develop it, tap again to undo
+      const t = e.target.closest(".tile");
+      if (t && !finePointer) t.classList.toggle("lit");
+    });
+  }
+
   // ── footer year ──
   document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();

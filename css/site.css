@@ -308,6 +308,26 @@ img { display: block; max-width: 100%; }
 .footer .spark.a { width: 46px; right: 8%; top: 22%; }
 .footer .spark.b { width: 24px; right: 14%; top: 12%; }
 .footer .cta { margin-top: 30px; }
+/* connect: copy on the left, photo mosaic on the right */
+.footer .connect { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 380px); column-gap: 56px; align-items: center; }
+.footer .connect .base { grid-column: 1 / -1; }
+.footer .connect .spark { z-index: 2; }
+.footer .connect .spark.a { right: calc(clamp(240px, 32%, 380px) + 72px); top: 16%; }
+.footer .connect .spark.b { right: calc(clamp(240px, 32%, 380px) + 120px); top: 9%; }
+/* photo split into a 3 x 3 grid (after the Mulholland Drive poster): blue duotone at rest; the pointer drifts the
+   tiles a few pixels apart and develops the one under it into the original colours, so the face is never distorted */
+.mosaic { position: relative; margin: 0; outline: none; }
+.mosaic .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; aspect-ratio: 1; }
+.mosaic .tile { position: relative; overflow: hidden; border-radius: 2px; background: #080b20 url("../assets/connect-duo.jpg") no-repeat;
+  background-size: 300% 300%; background-position: calc(var(--c) * 50%) calc(var(--r) * 50%);
+  transform: translate(var(--dx, 0px), var(--dy, 0px)); transition: transform .5s cubic-bezier(.2, .7, .2, 1);
+  box-shadow: 0 10px 30px rgba(4, 6, 20, .45); }
+.mosaic .tile::after { content: ""; position: absolute; inset: 0; background: url("../assets/connect-true.jpg") no-repeat;
+  background-size: 300% 300%; background-position: inherit; opacity: 0; transition: opacity .45s ease; }
+.mosaic .tile.lit::after, .mosaic:focus-visible .tile::after { opacity: 1; }
+.mosaic:focus-visible .tiles { outline: 2px solid var(--ice); outline-offset: 6px; border-radius: 4px; }
+.mosaic .tag { position: absolute; left: 10px; bottom: 10px; padding: 3px 7px; background: rgba(8, 8, 13, .72);
+  font-family: var(--pixel); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); pointer-events: none; }
 .footer .base { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 44px; padding-top: 18px;
   border-top: 1px solid var(--line); font-stretch: 72%; font-weight: 600; font-size: .8rem; letter-spacing: .12em;
   text-transform: uppercase; color: var(--muted); }
@@ -329,6 +349,11 @@ img { display: block; max-width: 100%; }
   .write.wide .thumb, .write.wide .note, .write.wide .body { grid-column: 1; grid-row: auto; }
   .write.wide .body { padding-top: 10px; }
   .group-intro { grid-template-columns: 1fr; }
+  .footer .connect { grid-template-columns: 1fr; row-gap: 36px; }
+  .footer .connect .mosaic { max-width: 380px; width: 100%; }
+  .footer .connect .base { margin-top: 8px; }     /* row gap + 8px = the 44px used on desktop */
+  .footer .connect .spark.a { right: 8%; top: 7%; }
+  .footer .connect .spark.b { right: 15%; top: 4%; }
   .hero-copy { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
@@ -346,6 +371,7 @@ img { display: block; max-width: 100%; }
   .section, .footer { padding-left: 18px; padding-right: 18px; }
   .paper { padding-bottom: 90px; }
   .footer .glass { padding: 34px 22px 22px; }
+  .footer .connect .spark { display: none; }
   .contact a { grid-template-columns: 88px 1fr; }
 }
 
@@ -353,6 +379,7 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .mosaic .tile { transform: none !important; }
   .reveal { opacity: 1; transform: none; filter: none; }
   .card { transform: none !important; }
 }
