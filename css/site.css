@@ -308,15 +308,15 @@ img { display: block; max-width: 100%; }
 .footer .spark.a { width: 46px; right: 8%; top: 22%; }
 .footer .spark.b { width: 24px; right: 14%; top: 12%; }
 .footer .cta { margin-top: 30px; }
-/* connect: copy on the left, photo mosaic on the right */
-.footer .connect { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 380px); column-gap: 56px; align-items: center; }
+/* connect: copy on the left, photo mosaic centered in the right half */
+.footer .connect { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; align-items: center; }
 .footer .connect .base { grid-column: 1 / -1; }
 .footer .connect .spark { z-index: 2; }
-.footer .connect .spark.a { right: calc(clamp(240px, 32%, 380px) + 72px); top: 16%; }
-.footer .connect .spark.b { right: calc(clamp(240px, 32%, 380px) + 120px); top: 9%; }
+.footer .connect .spark.a { right: calc(50% + 28px); top: 16%; }
+.footer .connect .spark.b { right: calc(50% + 76px); top: 9%; }
 /* photo split into a 3 x 3 grid (after the Mulholland Drive poster): blue duotone at rest; the pointer drifts the
    tiles a few pixels apart and develops the one under it into the original colours, so the face is never distorted */
-.mosaic { position: relative; margin: 0; outline: none; }
+.mosaic { position: relative; margin: 0; outline: none; width: min(100%, 440px); justify-self: center; }
 .mosaic .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; aspect-ratio: 1; }
 .mosaic .tile { position: relative; overflow: hidden; border-radius: 2px; background: #080b20 url("../assets/connect-duo.jpg") no-repeat;
   background-size: 300% 300%; background-position: calc(var(--c) * 50%) calc(var(--r) * 50%);
@@ -350,7 +350,7 @@ img { display: block; max-width: 100%; }
   .write.wide .body { padding-top: 10px; }
   .group-intro { grid-template-columns: 1fr; }
   .footer .connect { grid-template-columns: 1fr; row-gap: 36px; }
-  .footer .connect .mosaic { max-width: 380px; width: 100%; }
+  .footer .connect .mosaic { width: min(100%, 440px); }
   .footer .connect .base { margin-top: 8px; }     /* row gap + 8px = the 44px used on desktop */
   .footer .connect .spark.a { right: 8%; top: 7%; }
   .footer .connect .spark.b { right: 15%; top: 4%; }
