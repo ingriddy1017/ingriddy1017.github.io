@@ -154,13 +154,10 @@
     const tiles = [...mosaic.querySelectorAll(".tile")];
     const MAX = 7;                                              // px of drift at most, so the picture stays intact
     const tag = mosaic.querySelector(".tag");
-    const lead = finePointer ? "Hover to peek, click" : "Tap";       // touch screens cannot hover
+    if (tag) tag.textContent = finePointer ? "Hover to peek, click a tile to develop" : "Tap a tile to develop";   // touch screens cannot hover
     let raf = 0, mx = 0, my = 0, hold = -1;                     // hold: tile just clicked, kept un-inverted until the pointer leaves it
-    const setDev = (on) => {                                    // dev = original colours everywhere; hover then peeks at the glitch
-      mosaic.classList.toggle("dev", on);
-      mosaic.setAttribute("aria-pressed", String(on));
-      if (tag) tag.textContent = `${lead} to ${on ? "glitch" : "develop"}`;
-    };
+    const sync = () => mosaic.setAttribute("aria-pressed", String(tiles.every((t) => t.classList.contains("dev"))));
+    const reset = () => { tiles.forEach((t) => t.classList.remove("dev")); sync(); };   // every visit starts in glitch mode
     const settle = () => { hold = -1; tiles.forEach((t) => { t.style.removeProperty("--dx"); t.style.removeProperty("--dy"); t.classList.remove("lit"); }); };
     const update = () => {
       raf = 0;
@@ -184,16 +181,23 @@
       if (!raf) raf = requestAnimationFrame(update);
     }, { passive: true });
     mosaic.addEventListener("pointerleave", settle);
-    mosaic.addEventListener("click", () => {                    // click or tap: switch the whole photo and keep it there
-      const lit = tiles.findIndex((t) => t.classList.contains("lit"));
-      if (lit >= 0) { hold = lit; tiles[lit].classList.remove("lit"); }
-      setDev(!mosaic.classList.contains("dev"));
+    mosaic.addEventListener("click", (e) => {                   // click or tap a tile: switch that tile and keep it there
+      const t = e.target.closest(".tile");
+      if (!t) return;
+      const i = tiles.indexOf(t);
+      if (t.classList.contains("lit")) { hold = i; t.classList.remove("lit"); }
+      t.classList.toggle("dev");
+      sync();
     });
-    mosaic.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setDev(!mosaic.classList.contains("dev")); }
+    mosaic.addEventListener("keydown", (e) => {                 // keyboard: switch the whole photo at once
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      const on = !tiles.every((t) => t.classList.contains("dev"));
+      tiles.forEach((t) => t.classList.toggle("dev", on));
+      sync();
     });
-    setDev(false);                                              // every visit starts in glitch mode
-    window.addEventListener("pageshow", (e) => { if (e.persisted) { settle(); setDev(false); } });
+    reset();
+    window.addEventListener("pageshow", (e) => { if (e.persisted) { settle(); reset(); } });
   }
 
   // ── footer year ──

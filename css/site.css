@@ -325,8 +325,8 @@ img { display: block; max-width: 100%; }
 .mosaic .tile::after { content: ""; position: absolute; inset: 0; background: url("../assets/connect-true.jpg?v=glitch1") no-repeat;
   background-size: 300% 300%; background-position: inherit; opacity: 0; transition: opacity .45s ease; }
 .mosaic { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.mosaic .tile.lit::after, .mosaic.dev .tile::after { opacity: 1; }
-.mosaic.dev .tile.lit::after { opacity: 0; }      /* in original-colour mode, hover peeks at the glitch */
+.mosaic .tile.lit::after, .mosaic .tile.dev::after { opacity: 1; }
+.mosaic .tile.dev.lit::after { opacity: 0; }      /* on a developed tile, hover peeks back at the glitch */
 .mosaic:focus-visible .tiles { outline: 2px solid var(--ice); outline-offset: 6px; border-radius: 4px; }
 .mosaic .tag { position: absolute; left: 10px; bottom: 10px; padding: 3px 7px; background: rgba(8, 8, 13, .72);
   font-family: var(--pixel); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); pointer-events: none; }
