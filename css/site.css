@@ -318,13 +318,15 @@ img { display: block; max-width: 100%; }
    tiles a few pixels apart and develops the one under it into the original colours, so the face is never distorted */
 .mosaic { position: relative; margin: 0; outline: none; width: min(100%, 440px); justify-self: center; }
 .mosaic .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; aspect-ratio: 1; }
-.mosaic .tile { position: relative; overflow: hidden; border-radius: 2px; background: #080b20 url("../assets/connect-duo.jpg") no-repeat;
+.mosaic .tile { position: relative; overflow: hidden; border-radius: 2px; background: #080b20 url("../assets/connect-duo.jpg?v=glitch1") no-repeat;
   background-size: 300% 300%; background-position: calc(var(--c) * 50%) calc(var(--r) * 50%);
   transform: translate(var(--dx, 0px), var(--dy, 0px)); transition: transform .5s cubic-bezier(.2, .7, .2, 1);
   box-shadow: 0 10px 30px rgba(4, 6, 20, .45); }
-.mosaic .tile::after { content: ""; position: absolute; inset: 0; background: url("../assets/connect-true.jpg") no-repeat;
+.mosaic .tile::after { content: ""; position: absolute; inset: 0; background: url("../assets/connect-true.jpg?v=glitch1") no-repeat;
   background-size: 300% 300%; background-position: inherit; opacity: 0; transition: opacity .45s ease; }
-.mosaic .tile.lit::after, .mosaic:focus-visible .tile::after { opacity: 1; }
+.mosaic { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mosaic .tile.lit::after, .mosaic.dev .tile::after { opacity: 1; }
+.mosaic.dev .tile.lit::after { opacity: 0; }      /* in original-colour mode, hover peeks at the glitch */
 .mosaic:focus-visible .tiles { outline: 2px solid var(--ice); outline-offset: 6px; border-radius: 4px; }
 .mosaic .tag { position: absolute; left: 10px; bottom: 10px; padding: 3px 7px; background: rgba(8, 8, 13, .72);
   font-family: var(--pixel); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); pointer-events: none; }

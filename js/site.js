@@ -153,8 +153,15 @@
   if (mosaic) {
     const tiles = [...mosaic.querySelectorAll(".tile")];
     const MAX = 7;                                              // px of drift at most, so the picture stays intact
-    let raf = 0, mx = 0, my = 0;
-    const settle = () => tiles.forEach((t) => { t.style.removeProperty("--dx"); t.style.removeProperty("--dy"); t.classList.remove("lit"); });
+    const tag = mosaic.querySelector(".tag");
+    const lead = finePointer ? "Hover to peek, click" : "Tap";       // touch screens cannot hover
+    let raf = 0, mx = 0, my = 0, hold = -1;                     // hold: tile just clicked, kept un-inverted until the pointer leaves it
+    const setDev = (on) => {                                    // dev = original colours everywhere; hover then peeks at the glitch
+      mosaic.classList.toggle("dev", on);
+      mosaic.setAttribute("aria-pressed", String(on));
+      if (tag) tag.textContent = `${lead} to ${on ? "glitch" : "develop"}`;
+    };
+    const settle = () => { hold = -1; tiles.forEach((t) => { t.style.removeProperty("--dx"); t.style.removeProperty("--dy"); t.classList.remove("lit"); }); };
     const update = () => {
       raf = 0;
       const r = mosaic.getBoundingClientRect();
@@ -166,7 +173,9 @@
         const push = motion.matches ? 0 : MAX * Math.min(1, 1.2 / d) * 0.8;      // nearby tiles part a little more
         t.style.setProperty("--dx", `${(dx / d) * push}px`);
         t.style.setProperty("--dy", `${(dy / d) * push}px`);
-        t.classList.toggle("lit", Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5);
+        const over = Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5;
+        if (!over && hold === i) hold = -1;
+        t.classList.toggle("lit", over && hold !== i);
       });
     };
     mosaic.addEventListener("pointermove", (e) => {
@@ -175,10 +184,16 @@
       if (!raf) raf = requestAnimationFrame(update);
     }, { passive: true });
     mosaic.addEventListener("pointerleave", settle);
-    mosaic.addEventListener("click", (e) => {                   // touch: tap a tile to develop it, tap again to undo
-      const t = e.target.closest(".tile");
-      if (t && !finePointer) t.classList.toggle("lit");
+    mosaic.addEventListener("click", () => {                    // click or tap: switch the whole photo and keep it there
+      const lit = tiles.findIndex((t) => t.classList.contains("lit"));
+      if (lit >= 0) { hold = lit; tiles[lit].classList.remove("lit"); }
+      setDev(!mosaic.classList.contains("dev"));
     });
+    mosaic.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setDev(!mosaic.classList.contains("dev")); }
+    });
+    setDev(false);                                              // every visit starts in glitch mode
+    window.addEventListener("pageshow", (e) => { if (e.persisted) { settle(); setDev(false); } });
   }
 
   // ── footer year ──
