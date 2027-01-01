@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Michroma&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Archivo:wdth,wght@62..125,300..800&family=Silkscreen&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=tile1">
+<link rel="stylesheet" href="css/site.css?v=tunes1">
 <script>document.documentElement.classList.replace("no-js", "js");</script>
 </head>
 <body>
@@ -68,8 +68,16 @@
       <span class="lead-line" aria-hidden="true"></span><span class="note" aria-hidden="true">subject 001 · ingrid yang</span>
       </div>
       <div class="copy">
-        <h2 id="about-title">Data + Statistics + Economics<span class="ghost">Curiosity, Creativity, Adaptability</span></h2>
-        <p>I'm a student at the <strong>University of Maryland</strong> studying economics, mathematics, and data science. Lately I've been leaning into the technical side: writing Python data pipelines, testing causal questions with real-world data, and building interactive apps that let anyone explore the results. What keeps me motivated is where that work points. I'm most drawn to socioeconomic questions, like how AI is changing work, why boys and girls from the same neighborhood end up in different places, and what drives the cost of housing. I'm looking for a career where I can combine data science, economic reasoning, and creativity to make a positive impact on people and policy.</p><p>I love to create and build things, from a study of AI's effect on the labor market to a music analytics app with a neon, album-art-inspired design. I'm very engaged in the arts and humanities as well, and that shapes how I design and present my work. Plenty of my side projects are driven by <strong>music</strong> and genuine curiosity. In my free time, I enjoy listening to, playing (guitar, piano, and bass), and producing music, going to concerts, and keeping active through tennis and hiking. I've been a tennis coach for over 5 years and love teaching my passion to others.</p>
+        <h2 id="about-title">Who am I...?<span class="ghost">So glad I asked!</span></h2>
+        <p>I'm a student at the <strong>University of Maryland</strong> studying economics, mathematics, and data science. I care about how people and institutions respond to and are shaped by the ongoing patterns of the world. I'm also very interested in the technical side of things: Using AI as a learning tool to sharpen my tech and programming skills, writing Python data pipelines, testing causal questions against real-world data, and building interactive experiences that allow audiences to explore the results. I'm very drawn to socioeconomic issues, such as how AI is changing the labor market and why disparities within the housing market, in healthcare, and in so many parts of our society, exist. Ultimately, I hope to build a career where I can combine data science, economic reasoning, and creative independence to leave a tangible impact on people and policy.</p>
+        <p class="indent">I've always loved to create and to ask questions. Every one of my school and personal projects are fueled by genuine curiosity and enthusiasm in the subject. Another big aspect defining me is my love for the arts and humanities. I spend most of my free time:</p>
+        <ul class="pastimes">
+          <li>playing music (guitar, piano, bass)</li>
+          <li>producing sick beats for my loved ones from my bedroom</li>
+          <li>going to concerts and raves</li>
+          <li>staying active through tennis, pickleball, and spiritual hikes in nature</li>
+        </ul>
+        <p>I've also been a tennis coach for over 5 years and love teaching a passion of mine to others.</p>
         <div class="contact"><a href="tel:+13016937599"><span>PHONE</span><span>+1 301-693-7599</span></a><a href="mailto:ingridyang123@gmail.com"><span>EMAIL</span><span>ingridyang123@gmail.com</span></a><a href="https://www.linkedin.com/in/ingrid-yang-267b9222b/" target="_blank" rel="noopener"><span>LINKEDIN</span><span>LinkedIn<span class="sr-only"> (opens in a new tab)</span></span></a></div>
       </div>
     </div>
@@ -247,7 +255,21 @@
   </div>
 </footer>
 
+<aside class="player" aria-label="Theme songs" hidden>
+  <button type="button" class="play" data-play>Play</button>
+  <div class="tune">
+    <canvas data-spectrum aria-hidden="true"></canvas>
+    <p>Tunes produced by yours truly via Ableton Live</p>
+  </div>
+  <div class="controls">
+    <button type="button" data-next aria-label="Next track">Next <span data-track>1/2</span></button>
+    <button type="button" data-mute>Mute</button>
+    <input type="range" data-volume min="0" max="100" step="1" value="35" aria-label="Volume">
+  </div>
+</aside>
+
 <script src="js/flow.js"></script>
 <script src="js/site.js?v=tile1"></script>
+<script src="js/player.js?v=tunes1"></script>
 </body>
 </html>
