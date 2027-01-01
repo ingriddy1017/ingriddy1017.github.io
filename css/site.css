@@ -217,7 +217,6 @@ img { display: block; max-width: 100%; }
 .about .copy p { color: var(--p-ink); margin-top: 20px; max-width: 64ch; font-size: 1.04rem; }
 .about .copy p:first-of-type { margin-top: 28px; }
 .about .copy strong { font-weight: 700; }
-.about .copy .indent { text-indent: 2em; }
 .pastimes { margin-top: 12px; padding-left: 3.2em; max-width: 64ch; font-size: 1.04rem; }
 .pastimes li { padding-left: 4px; margin-top: 4px; }
 .pastimes li::marker { color: var(--cobalt); }
