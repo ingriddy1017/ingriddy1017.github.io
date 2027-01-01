@@ -1,9 +1,9 @@
-/* Theme-song player: two tracks on a loop, volume, mute, and a small live amplitude spectrum.
+/* Theme-song player: four tracks on a loop, volume, mute, and a small live amplitude spectrum.
    Browsers block sound until a visitor interacts, so if autoplay is refused the music starts on the first click or key press. */
 (() => {
   const root = document.querySelector(".player");
   if (!root) return;
-  const TRACKS = ["assets/audio/beat%206.mp3", "assets/audio/beat%207.mp3"];
+  const TRACKS = [1, 2, 3, 4].map((n) => `assets/audio/Beat%20%23${n}.mp3`);      // files are named "Beat #1.mp3" and so on
   const $ = (name) => root.querySelector(`[data-${name}]`);
   const playBtn = $("play"), nextBtn = $("next"), muteBtn = $("mute"), slider = $("volume"), trackNo = $("track"), cvs = $("spectrum");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -80,7 +80,7 @@
     save("muted", "0"); save("volume", volume); applyVolume();
   });
 
-  audio.addEventListener("ended", () => { setTrack(index + 1); start().catch(() => {}); });      // 1, 2, 1, 2 …
+  audio.addEventListener("ended", () => { setTrack(index + 1); start().catch(() => {}); });      // 1, 2, 3, 4, 1 …
   audio.addEventListener("error", () => { if (++failures < TRACKS.length) { setTrack(index + 1); start().catch(() => {}); } });
   audio.addEventListener("playing", () => { failures = 0; playBtn.textContent = "Pause"; animate(); });
   audio.addEventListener("pause", () => { playBtn.textContent = "Play"; });
